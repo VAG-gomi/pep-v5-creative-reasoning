@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PEP-v5 Compile Output",
+  "type": "object",
+  "required": ["result", "reason", "cost_ms", "witness", "contract_version"],
+  "properties": {
+    "contract_version": {"type": "string"},
+    "reason": {"type": "string"},
+    "cost_ms": {"type": "number", "minimum": 0},
+    "result": {"type": "object", "required": ["concept", "specification", "judgment", "runtime"]},
+    "witness": {"type": "object", "required": ["mirror", "auditable"], "properties": {"auditable": {"const": true}, "mirror": {"type": "array", "items": {"type": "string"}}}}
+  }
+}
